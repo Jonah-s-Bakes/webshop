@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+
+:root {
+  /* Backgrounds */
+  --ground: #FDF6E9;
+  --background: var(--ground);
+  --foreground: #49342F;
+
+  /* Typography */
+  --cocoa: #49342F;
+  --muted: #806D63;
+
+  /* Brand colors */
+  --coral: #F47770;
+  --coral-ink: #49342F;
+
+  --mint: #A9D4C6;
+  --mint-ink: #30483F;
+
+  --butter: #F6CC70;
+  --butter-ink: #49342F;
+
+  /* Surface colors */
+  --soft: #F4EBDD;
+  --card: #FFFCF5;
+  --line: #E8DCCB;
+
+  /* UI elements */
+  --banner: #49342F;
+  --banner-text: #FDF6E9;
+
+  --primary: var(--coral);
+  --primary-foreground: var(--coral-ink);
+
+  --secondary: var(--mint);
+  --secondary-foreground: var(--mint-ink);
+
+  --accent: var(--butter);
+  --accent-foreground: var(--butter-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--ground);
+  color: var(--cocoa);
+  font-family: var(--font-body), "Source Sans 3", ui-sans-serif, sans-serif;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-media {
+  animation: hero-rise 1.1s ease-out both;
+}
+
+.fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.fade-up-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.fade-up-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.fade-up-delay-3 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media,
+  .fade-up {
+    animation: none;
+  }
+}

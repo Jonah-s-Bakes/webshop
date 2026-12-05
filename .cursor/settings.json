@@ -1,0 +1,6 @@
+{
+  "plugins": {
+    "playwright": { "enabled": true },
+    "thermos": { "enabled": true }
+  }
+}
