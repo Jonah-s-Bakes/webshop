@@ -24,7 +24,7 @@ test.describe("Jonah's Bakes brochure site", () => {
     await expect(page.getByRole("heading", { name: "Chocolate Tub Cake" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ultimate Ube" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Pistachio Sansrival" })).toBeVisible();
-    await expect(page.getByText(/1\s*000 kr/)).toBeVisible();
+    await expect(page.getByText(/1\s*000\s*kr/)).toBeVisible();
     await expect(page.getByText("830 kr")).toBeVisible();
   });
 
@@ -42,7 +42,9 @@ test.describe("Jonah's Bakes brochure site", () => {
       }),
     ).toBeVisible();
     await expect(
-      page.getByText("Crisp pistachio meringue layered with smooth buttercream."),
+      page.getByText(
+        "Inspired by the Filipino sans rival, this cake layers crisp pistachio meringue with smooth buttercream and finishes with pistachio crumbs and piped cream. Nutty, creamy, and delicately crisp.",
+      ),
     ).toBeVisible();
     await expect(
       page.getByText(
@@ -65,6 +67,13 @@ test.describe("Jonah's Bakes brochure site", () => {
 
     const email = page.getByTestId("order-email");
     const sms = page.getByTestId("order-sms");
+
+    await expect
+      .poll(async () => {
+        const mailto = await email.getAttribute("href");
+        return new URLSearchParams(mailto?.split("?")[1] ?? "").get("body");
+      })
+      .toContain("Requested date: 2027-06-12");
 
     await expect(email).toBeVisible();
     await expect(sms).toBeVisible();

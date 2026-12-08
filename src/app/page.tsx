@@ -26,7 +26,7 @@ export default function HomePage() {
           <p className="fade-up font-[family-name:var(--font-display)] text-4xl tracking-tight md:text-6xl lg:text-7xl">
             {site.name}
           </p>
-          <h1 className="fade-up fade-up-delay-1 mt-4 max-w-xl text-2xl font-medium md:text-3xl">
+          <h1 className="fade-up fade-up-delay-1 mt-4 max-w-xl font-[family-name:var(--font-editorial)] text-2xl font-medium md:text-3xl">
             Soft layers for the days worth celebrating
           </h1>
           <p className="fade-up fade-up-delay-2 mt-4 max-w-lg text-base text-[color-mix(in_srgb,var(--ground)_88%,transparent)] md:text-lg">

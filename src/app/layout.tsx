@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Lato, Merriweather } from "next/font/google";
 import { SampleBanner } from "@/components/SampleBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-display",
+const editorial = Merriweather({
+  weight: "400",
+  variable: "--font-editorial",
   subsets: ["latin"],
   display: "swap",
 });
 
-const body = Source_Sans_3({
+const body = Lato({
+  weight: ["400", "700"],
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
+    <html lang="en" className={`${editorial.variable} ${body.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <SampleBanner />
         <SiteHeader />

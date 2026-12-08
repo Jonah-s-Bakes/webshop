@@ -14,7 +14,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
         <Link
           href="/"
-          className="h-14 w-auto items-center justify-center flex"
+          className="h-14 w-32 items-center justify-center flex"
         >
           <Image src="/images/logo/jonahs_logo.svg" width={100} height={100} alt={site.name} />
         </Link>

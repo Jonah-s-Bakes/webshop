@@ -6,6 +6,7 @@
   --ground: #FDF6E9;
   --background: var(--ground);
   --foreground: #49342F;
+  --font-display: var(--font-body);
 
   /* Typography */
   --cocoa: #49342F;
@@ -44,7 +45,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-display: var(--font-body);
 }
 
 html {
@@ -68,7 +69,7 @@ html {
 body {
   background: var(--ground);
   color: var(--cocoa);
-  font-family: var(--font-body), "Source Sans 3", ui-sans-serif, sans-serif;
+  font-family: var(--font-body), "Lato", ui-sans-serif, sans-serif;
 }
 
 @keyframes hero-rise {

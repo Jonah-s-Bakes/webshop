@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function CakePage({ params }: CakePageProps) {
+export default function CakePage({ params }: CakePageProps) {
+  return (
+    <Suspense fallback={<CakeDetailsFallback />}>
+      <CakeDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function CakeDetails({ params }: Pick<CakePageProps, "params">) {
   const { slug } = await params;
   const cake = getCake(slug);
   if (!cake) {
@@ -87,6 +96,25 @@ export default async function CakePage({ params }: CakePageProps) {
           <p className="text-sm text-[var(--muted)]">{cake.allergenNote}</p>
 
           <OrderActions cake={cake} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CakeDetailsFallback() {
+  return (
+    <article
+      className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16"
+      aria-busy="true"
+    >
+      <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:items-start">
+        <div className="aspect-[4/5] bg-[var(--soft)]" aria-hidden="true" />
+        <div className="space-y-8">
+          <div className="h-12 w-3/4 bg-[var(--soft)]" aria-hidden="true" />
+          <div className="h-24 bg-[var(--soft)]" aria-hidden="true" />
+          <div className="h-40 bg-[var(--soft)]" aria-hidden="true" />
+          <p className="sr-only">Loading cake details</p>
         </div>
       </div>
     </article>
