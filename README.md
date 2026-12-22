@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jonah’s Bakes
 
-## Getting Started
+A small bakery website for Jonah’s home-baked cakes, breads, pastries, and Filipino favourites. The site includes product catalogues, Jonah’s story, and email/SMS enquiry links.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run lint` — run ESLint
+- `npm run build` — create a production build
+- `npm run test:e2e` — build the site and run the Playwright suite
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+- `/` — home page and featured cakes
+- `/cakes` and `/cakes/[slug]` — cake catalogue and product details
+- `/bread-pastries` and `/bread-pastries/[slug]` — bread and pastry catalogue and details
+- `/about` — Jonah’s story
+- `/order` — enquiry guidance and current contact placeholders
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Replace `site.orderEmail` and `site.orderSms` in `src/content/site.ts` with Jonah’s real contact details. The current `.example` email and 555 number are intentional placeholders.
+- Confirm product availability, recipes, serving sizes, pack sizes, and allergen details with Jonah. Sample price fields are retained in the content data for review and are not currently shown to visitors.
+- Add the production base URL to Next.js metadata once the domain is selected. Canonical URLs, sitemap URLs, and absolute social preview URLs depend on it.
+- Replace the shared illustration at `public/images/product-placeholder.svg` as product photos become available.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The homepage hero uses the web-optimized `public/videos/hero-banner.mp4` with `public/images/hero-poster.jpg` as its poster and reduced-motion fallback.

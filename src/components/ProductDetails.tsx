@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OrderActions } from "@/components/OrderActions";
-import { formatPrice, type Product } from "@/content/site";
+import type { Product } from "@/content/site";
 
 type ProductParams = Promise<{ slug: string }>;
 
@@ -79,26 +79,6 @@ async function ProductDetails({
               {product.name}
             </h1>
             <p className="mt-3 text-lg text-[var(--muted)]">{product.description}</p>
-            <p className="mt-4 text-base font-semibold text-[var(--cocoa)]">
-              {formatPrice(product.fromPrice)}{product.priceUnit ? ` / ${product.priceUnit}` : ""}
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--cocoa)]">
-              {product.options.length === 1 ? product.optionLabel : `${product.optionLabel}s`}
-            </h2>
-            <ul className="mt-3 space-y-2">
-              {product.options.map((option) => (
-                <li
-                  key={option.id}
-                  className="flex justify-between gap-4 border-b border-[var(--line)] py-2 text-[var(--muted)]"
-                >
-                  <span className="text-[var(--cocoa)]">{option.label}</span>
-                  <span>{option.details}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <p className="text-sm text-[var(--muted)]">{product.allergenNote}</p>

@@ -1,80 +1,44 @@
-# Jonah's Bakes — design handoff
+# Jonah’s Bakes — site and content guide
 
-Brochure site inspired by Enze's catalog structure. Original brand treatment for Jonah's Bakes. No cart or checkout.
+## Purpose and voice
 
-## Brand
+Introduce Jonah and her home bakery, help visitors explore cakes and Filipino breads and pastries, and explain how to enquire about an order. Copy is warm, clear, and written in Jonah’s first-person voice where she speaks directly. The site does not describe fundraising.
 
-- **Name:** Jonah's Bakes (hero-level signal on every first viewport)
-- **Voice:** Warm, clear, unhurried. Short sentences. Sample content is labeled as sample.
-- **Order CTA:** Email or SMS only
+Email and SMS contact values are visibly marked placeholders until Jonah’s real details are available. Sample prices remain in the product data for review but are not displayed. Confirm product sizes, quantities, and allergen details before publishing them as facts.
 
-## Color
+## Brand and visual style
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| `--ground` | `#F9F6F0` | Page background |
-| `--cocoa` | `#2C1E16` | Primary text, logo |
-| `--muted` | `#6B5344` | Supporting copy |
-| `--butter` | `#D4A017` | Primary CTA, accents |
-| `--butter-ink` | `#2C1E16` | Text on butter buttons |
-| `--soft` | `#EFE8DC` | Soft section fills, footer |
-| `--line` | `#D9CFC0` | Hairline borders |
-| `--banner` | `#2C1E16` | Sample-content banner |
-| `--banner-text` | `#F9F6F0` | Banner copy |
+- Brand name: Jonah’s Bakes
+- Background: warm cream (`--ground`, `#FDF6E9`)
+- Primary text: cocoa (`--cocoa`, `#49342F`)
+- Supporting text: muted brown (`--muted`, `#806D63`)
+- Primary action: coral (`--coral`, `#C44740`)
+- Soft section background: `#F4EBDD`
+- Display and body fonts: Merriweather and Lato, loaded in the root layout
+- Layout: mobile-first, max-width 72rem, sticky header, responsive product grids
 
-Avoid purple gradients, terracotta accents, and flat single-color sections without atmosphere. Soft ground plus photographic planes carry the look.
+## Routes
 
-## Typography
+| Route | Purpose |
+| --- | --- |
+| `/` | Introduce home-baked cakes and Filipino favourites; link to catalogues and ordering guidance |
+| `/cakes` | Browse celebration cakes |
+| `/cakes/[slug]` | Read a cake description and send an enquiry |
+| `/bread-pastries` | Browse breads, pastries, and Filipino treats |
+| `/bread-pastries/[slug]` | Read a product description and send an enquiry |
+| `/about` | Share Jonah’s baking story and Filipino roots |
+| `/order` | Explain what to include in an enquiry and show placeholder contact methods |
 
-- **Display:** Fraunces (serif) — brand wordmark, page titles, cake names
-- **UI / body:** Source Sans 3 — nav, buttons, body, prices
-- Scale: brand 2.5–4rem, H1 2–2.75rem, H2 1.5–1.85rem, body 1–1.125rem, small 0.875rem
-- Line height: display ~1.1, body ~1.55
+## Media and motion
 
-## Layout
+- The homepage hero uses `public/videos/hero-banner.mp4`, muted, looping, and inline, with `public/images/hero-poster.jpg` as its poster and static fallback.
+- The video is hidden when reduced motion is requested.
+- Real product photos are stored under `public/images/products/`. Products without photos use `public/images/product-placeholder.svg`.
+- Decorative product placeholder images use empty alt text; real product images have descriptive alt text.
 
-- Max content width: 72rem; horizontal padding 1.25rem → 2rem
-- Sticky header under the sample banner: logo left, Menu / About / Order right
-- Mobile-first; cake grids 1 → 2 → 3 columns
-- Full-bleed hero only: edge-to-edge image plane, brand + one headline + one sentence + CTA group
-- No cards in the hero; cake cards elsewhere are interaction containers (link to detail / order)
+## Accessibility and SEO
 
-## Motion
-
-1. Hero image subtle scale-in on load (transform only, `prefers-reduced-motion` safe)
-2. Cake grid items fade/rise as they enter view
-3. CTA hover: butter fill darkens slightly; focus ring always visible
-
-## Pages
-
-| Route | Job | First-viewport contents |
-| --- | --- | --- |
-| `/` | Convert curiosity to menu browse | Brand, headline, one sentence, Menu + Order CTAs, hero photo |
-| `/menu` | Browse sample catalog | Title, short line, cake grid |
-| `/menu/[slug]` | Decide on one cake | Photo, name, from-price, sizes, allergen note, email/SMS actions |
-| `/about` | Trust / story | Brand story (sample), promise |
-| `/order` | Explain how to order | Email + SMS placeholders, what to include |
-
-## Components
-
-- `SampleBanner` — persistent sample-content notice
-- `SiteHeader` / `SiteFooter`
-- `CakeCard` — image, name, from-price, link
-- `OrderActions` — size + date fields (client), mailto + sms links
-- `Section` — one purpose, one headline, one short support line
-
-## Accessibility
-
-- Semantic landmarks and heading order
-- Visible focus (2px cocoa ring, offset)
-- Text contrast ≥ WCAG AA on ground and butter
-- Descriptive image alt text
-- Order controls labeled; links announce destination (Email / Text)
-
-## Handoff checklist
-
-- [ ] Tokens in `globals.css`
-- [ ] Fonts wired in root layout
-- [ ] Sample banner on all pages
-- [ ] Security headers in `next.config.ts`
-- [ ] No order API, trackers, or payment SDK
+- Use one page-level H1 and descriptive section headings.
+- Maintain visible keyboard focus styles and labelled links and controls.
+- Keep metadata descriptions specific to each route and use natural product names and ingredients.
+- Once the production domain is selected, configure the metadata base URL, canonical URLs, sitemap, robots rules, and absolute Open Graph image URLs.

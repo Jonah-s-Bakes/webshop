@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Decorative cake illustration">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf2df"/>
+      <stop offset="100%" stop-color="#eedfca"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#background)"/>
+  <rect width="900" height="1200" fill="url(#glow)"/>
+  <circle cx="174" cy="252" r="10" fill="#c44740" opacity="0.58"/>
+  <circle cx="720" cy="326" r="13" fill="#a9d4c6" opacity="0.86"/>
+  <circle cx="670" cy="192" r="8" fill="#f6cc70"/>
+  <circle cx="247" cy="392" r="7" fill="#f6cc70"/>
+  <ellipse cx="450" cy="852" rx="272" ry="83" fill="#49342f" opacity="0.12"/>
+  <path d="M250 666h400v142c0 42-34 76-76 76H326c-42 0-76-34-76-76V666Z" fill="#fffaf0"/>
+  <path d="M250 684c28 0 28 24 56 24s28-24 56-24 28 24 56 24 28-24 56-24 28 24 56 24 28-24 56-24 28 24 64 24v48H250v-72Z" fill="#c44740"/>
+  <path d="M300 532h300v104c0 28-23 51-51 51H351c-28 0-51-23-51-51V532Z" fill="#f6cc70"/>
+  <path d="M300 549c24 0 24 20 48 20s24-20 48-20 24 20 48 20 24-20 48-20 24 20 48 20 24-20 48-20 24 20 60 20v42H300v-62Z" fill="#fffaf0"/>
+  <path d="M450 458c-22-35 10-57 0-90 38 20 53 51 34 82 22-12 38-7 49 4 20 21 7 58-35 78h-96c-42-20-55-57-35-78 11-11 27-16 49-4-7-12-9-25-7-39 19 12 33 27 41 47Z" fill="#c44740"/>
+  <rect x="219" y="885" width="462" height="18" rx="9" fill="#49342f" opacity="0.2"/>
+</svg>

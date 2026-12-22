@@ -1,18 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Jonah's Bakes brochure site", () => {
-  test("home and menu render sample cakes", async ({ page }) => {
+test.describe("Jonah's Bakes site", () => {
+  test("home and cake catalog introduce Jonah's baking", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("status")).toContainText("Sample preview");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Soft layers for the days worth celebrating",
-    );
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Home-baked cakes and Filipino favourites" }),
+    ).toBeVisible();
+    await expect(page.getByText(/I’m Jonah\. I bake cakes, breads, and pastries from home/)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ultimate Ube" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Yema Cake" })).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Pistachio Sansrival" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Pistachio Sansrival" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Mocha Cake" })).toBeVisible();
+    const heroVideo = page.locator("video.hero-video");
+    await expect(heroVideo).toHaveAttribute("muted", "");
+    await expect(heroVideo).toHaveAttribute("loop", "");
+    await expect(heroVideo).toHaveAttribute("preload", "none");
+    await expect(heroVideo.locator("source")).toHaveAttribute(
+      "src",
+      "/videos/hero-banner.mp4",
+    );
 
     await page.goto("/cakes");
     await expect(page.getByRole("heading", { name: "Cakes" })).toBeVisible();
@@ -22,80 +28,65 @@ test.describe("Jonah's Bakes brochure site", () => {
     await expect(page.getByRole("heading", { name: "Mango Torte" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Triple Chocolate Mousse" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Chocolate Tub Cake" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Ultimate Ube" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Pistachio Sansrival" })).toBeVisible();
-    await expect(page.getByText(/1\s*000\s*kr/)).toBeVisible();
-    await expect(page.getByText("830 kr")).toBeVisible();
-
   });
 
-  test("Pistachio Sansrival detail page shows its product information", async ({
-    page,
-  }) => {
+  test("bread and pastry catalog includes Filipino favourites", async ({ page }) => {
+    await page.goto("/bread-pastries");
+    await expect(page.getByRole("heading", { name: "Bread & Pastries" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Pandesal" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Spanish Bread" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Puto" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Sylvannas" })).toBeVisible();
+  });
+
+  test("About page tells Jonah's story in her voice", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("I’m Jonah");
+    await expect(page.getByText(/I’ve always loved making cakes, breads, and pastries/)).toBeVisible();
+    await expect(page.getByText(/Spanish bread, ube creations, puto, and sylvannas/)).toBeVisible();
+  });
+
+  test("product details explain the bake and offer enquiry links", async ({ page }) => {
     await page.goto("/cakes/pistachio-sansrival");
 
     await expect(
       page.getByRole("heading", { level: 1, name: "Pistachio Sansrival" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("img", {
-        name: "Pistachio sans rival cake finished with piped buttercream and pistachio crumbs",
-      }),
-    ).toBeVisible();
-    await expect(
       page.getByText(
-        "Inspired by the Filipino sans rival, this cake layers crisp pistachio meringue with smooth buttercream and finishes with pistachio crumbs and piped cream. Nutty, creamy, and delicately crisp.",
+        "A pistachio take on the Filipino sans rival, with crisp meringue layers, smooth buttercream, pistachio crumbs, and piped cream. Nutty, creamy, and delicately crisp, it balances rich filling with a light crunch.",
       ),
     ).toBeVisible();
     await expect(
       page.getByText(
-        "Contains pistachios (tree nuts), eggs, and dairy. Sample allergen note only.",
+        "Contains pistachios. Please ask Jonah for full ingredient and allergen details before ordering.",
       ),
     ).toBeVisible();
     await expect(page.getByTestId("order-email")).toBeVisible();
     await expect(page.getByTestId("order-sms")).toBeVisible();
+    await expect(page.getByText(/temporary placeholders/)).toBeVisible();
+
+    const emailHref = await page.getByTestId("order-email").getAttribute("href");
+    const emailParams = new URLSearchParams(emailHref?.split("?")[1] ?? "");
+    expect(emailParams.get("subject")).toBe("Order enquiry: Pistachio Sansrival");
+    expect(emailParams.get("body")).toContain("Item: Pistachio Sansrival");
   });
 
-  test("cake page builds email and SMS links from the order details", async ({ page }) => {
-    await page.goto("/cakes/mocha-cake");
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Mocha Cake" }),
-    ).toBeVisible();
-
-    await expect(page.getByLabel("Size")).toBeDisabled();
-    await page.getByLabel("Requested date").fill("2027-06-12");
-    await expect(page.getByLabel("Pickup note (optional)")).toHaveCount(0);
-
-    const email = page.getByTestId("order-email");
-    const sms = page.getByTestId("order-sms");
-
-    await expect
-      .poll(async () => {
-        const mailto = await email.getAttribute("href");
-        return new URLSearchParams(mailto?.split("?")[1] ?? "").get("body");
-      })
-      .toContain("Requested date: 2027-06-12");
-
-    await expect(email).toBeVisible();
-    await expect(sms).toBeVisible();
-
-    const mailto = await email.getAttribute("href");
-    const smsHref = await sms.getAttribute("href");
-
-    expect(mailto).toContain("mailto:orders@jonahsbakes.example");
-    const mailtoParams = new URLSearchParams(mailto?.split("?")[1] ?? "");
-    expect(mailtoParams.get("subject")).toBe("Order request: Mocha Cake");
-    expect(mailtoParams.get("body")).toContain('Size: 8" round');
-    expect(mailtoParams.get("body")).toContain("Requested date: 2027-06-12");
-    expect(smsHref).toContain("sms:+15555550100");
-    expect(decodeURIComponent(smsHref ?? "")).toContain("Product: Mocha Cake");
-    expect(decodeURIComponent(smsHref ?? "")).toContain("Requested date: 2027-06-12");
-  });
-
-  test("order page shows placeholder contacts and checkout is absent", async ({ page }) => {
+  test("order enquiry links use clearly marked temporary contacts", async ({ page }) => {
     await page.goto("/order");
-    await expect(page.getByTestId("contact-email")).toHaveText("orders@jonahsbakes.example");
-    await expect(page.getByTestId("contact-sms")).toContainText("555");
+
+    const email = page.getByTestId("contact-email");
+    const sms = page.getByTestId("contact-sms");
+    await expect(email).toHaveText("orders@jonahsbakes.example");
+    await expect(sms).toHaveText("+1 (555) 555-0100");
+    await expect(page.getByText(/placeholders for now/)).toBeVisible();
+
+    const emailHref = await email.getAttribute("href");
+    const smsHref = await sms.getAttribute("href");
+    expect(emailHref).toContain("mailto:orders@jonahsbakes.example");
+    const emailParams = new URLSearchParams(emailHref?.split("?")[1] ?? "");
+    expect(emailParams.get("subject")).toBe("Order enquiry — Jonah’s Bakes");
+    expect(smsHref).toContain("sms:+15555550100");
 
     const checkout = await page.goto("/checkout");
     expect(checkout?.status()).toBe(404);

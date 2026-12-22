@@ -1,13 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice } from "@/content/site";
 
 type ProductCardItem = {
   slug: string;
   name: string;
   shortDescription: string;
-  fromPrice: number;
-  priceUnit?: string;
   image: string;
   imageAlt: string;
 };
@@ -38,9 +35,6 @@ export function ProductCard({ product, hrefPrefix }: ProductCardProps) {
             {product.name}
           </h3>
           <p className="mt-1 text-sm text-[var(--muted)]">{product.shortDescription}</p>
-          <p className="mt-2 text-sm font-medium text-[var(--cocoa)]">
-            {formatPrice(product.fromPrice)}{product.priceUnit ? ` / ${product.priceUnit}` : ""}
-          </p>
         </div>
       </Link>
     </article>

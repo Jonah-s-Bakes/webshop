@@ -17,7 +17,6 @@ const nextConfig: NextConfig = {
     localPatterns: [
       {
         pathname: "/images/**",
-        search: "?v=20261222",
       },
     ],
     dangerouslyAllowSVG: true,

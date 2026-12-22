@@ -3,16 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Jonah",
+  title: "Meet Jonah",
   description:
-    "Meet Jonah and discover the passion, Filipino flavors, and home-baked treats behind Jonah's Bakes.",
+    "Meet Jonah, the home baker behind Jonah's Bakes. Discover her love of cakes, breads, pastries, and Filipino favourites like ube, Spanish bread, puto, and sylvannas.",
 };
 
 const storyImage = "/images/about/jonah-portrait.jpg?v=20261222";
 
 export default function AboutPage() {
   return (
-    <main>
+    <div>
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
         <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-16">
           <div>
@@ -20,18 +20,18 @@ export default function AboutPage() {
               Meet the baker
             </p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight text-[var(--cocoa)] md:text-6xl">
-              A little passion, baked from home
+              Hi, I’m Jonah. Welcome to my home bakery.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--muted)]">
-              Hi, I’m Jonah. Baking has always been something I love, and
-              Jonah’s Bakes grew from the joy I find in making and sharing
-              cakes, breads, and pastries.
+              Jonah’s Bakes grew from a lifelong love of baking. I make cakes,
+              breads, and pastries from our family kitchen, and I love sharing
+              new flavours and familiar favourites with others.
             </p>
           </div>
           <figure className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[var(--soft)]">
             <Image
               src={storyImage}
-              alt="A glimpse into Jonah’s baking and the treats she makes"
+              alt="Jonah, the home baker behind Jonah’s Bakes"
               fill
               sizes="(max-width: 768px) 100vw, 45vw"
               className="object-cover"
@@ -72,7 +72,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            Flavors close to home
+            Flavours close to home
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[var(--cocoa)] md:text-4xl">
             A little piece of our Filipino roots
@@ -97,6 +97,6 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

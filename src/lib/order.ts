@@ -1,34 +1,25 @@
-import {
-  buildMailtoHref,
-  buildOrderMessage,
-  buildSmsHref,
-  type Product,
-} from "@/content/site";
+import { site } from "@/content/site";
 
-export type OrderDraft = {
-  product: Product;
-  optionId: string;
-  requestedDate: string;
-};
-
-export function resolveOptionLabel(product: Product, optionId: string): string {
-  return product.options.find((option) => option.id === optionId)?.label ?? product.options[0]?.label ?? "Standard";
+export function buildOrderMessage(productName?: string): string {
+  const itemLine = productName ? `Item: ${productName}` : "Item: ";
+  return [
+    "Hi Jonah, I’d like to ask about an order from Jonah’s Bakes.",
+    itemLine,
+    "Size or quantity: ",
+    "Requested date: ",
+    "",
+    "Please let me know about availability and any other details.",
+  ].join("\n");
 }
 
-export function createOrderLinks(draft: OrderDraft) {
-  const optionValue = resolveOptionLabel(draft.product, draft.optionId);
-  const body = buildOrderMessage({
-    productName: draft.product.name,
-    optionLabel: draft.product.optionLabel,
-    optionValue,
-    requestedDate: draft.requestedDate,
-  });
-  const subject = `Order request: ${draft.product.name}`;
+export function createOrderLinks(productName?: string) {
+  const body = buildOrderMessage(productName);
+  const subject = productName
+    ? `Order enquiry: ${productName}`
+    : "Order enquiry — Jonah’s Bakes";
 
   return {
-    optionValue,
-    body,
-    mailtoHref: buildMailtoHref(subject, body),
-    smsHref: buildSmsHref(body),
+    mailtoHref: `mailto:${site.orderEmail}?${new URLSearchParams({ subject, body })}`,
+    smsHref: `sms:${site.orderSms}?body=${encodeURIComponent(body)}`,
   };
 }
