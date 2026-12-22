@@ -2,30 +2,31 @@ import {
   buildMailtoHref,
   buildOrderMessage,
   buildSmsHref,
-  type Cake,
+  type Product,
 } from "@/content/site";
 
 export type OrderDraft = {
-  cake: Cake;
-  sizeId: string;
+  product: Product;
+  optionId: string;
   requestedDate: string;
 };
 
-export function resolveSizeLabel(cake: Cake, sizeId: string): string {
-  return cake.sizes.find((size) => size.id === sizeId)?.label ?? cake.sizes[0]?.label ?? "Standard";
+export function resolveOptionLabel(product: Product, optionId: string): string {
+  return product.options.find((option) => option.id === optionId)?.label ?? product.options[0]?.label ?? "Standard";
 }
 
 export function createOrderLinks(draft: OrderDraft) {
-  const sizeLabel = resolveSizeLabel(draft.cake, draft.sizeId);
+  const optionValue = resolveOptionLabel(draft.product, draft.optionId);
   const body = buildOrderMessage({
-    cakeName: draft.cake.name,
-    sizeLabel,
+    productName: draft.product.name,
+    optionLabel: draft.product.optionLabel,
+    optionValue,
     requestedDate: draft.requestedDate,
   });
-  const subject = `Order request: ${draft.cake.name}`;
+  const subject = `Order request: ${draft.product.name}`;
 
   return {
-    sizeLabel,
+    optionValue,
     body,
     mailtoHref: buildMailtoHref(subject, body),
     smsHref: buildSmsHref(body),

@@ -25,7 +25,7 @@ isProject: false
 
 # Jonah's Bakes brochure site
 
-The webshop is a complete preview: Enze-style pages, a ten-cake sample menu, placeholder contact details, and stand-in images. A persistent banner says the menu, prices, email, and SMS number are samples.
+The webshop is a complete preview: Enze-style pages, a sample menu of cakes, breads, and pastries, placeholder contact details, and stand-in images. A persistent banner says the menu, prices, email, and SMS number are samples.
 
 Enze's structure to follow, with original Jonah's Bakes copy and visuals: full-bleed hero, best-seller grid, promise section, cake detail with a from-price, and a clear way to order. There is no cart, checkout, payment, or account.
 
@@ -44,14 +44,14 @@ Playwright is installed locally. Thermos was not available in the connected plug
 ## Site
 
 - `/` hero, best sellers, how ordering works, sample hours
-- `/menu` ten-cake sample catalog
-- `/menu/[slug]` cake story, sizes, from-price, allergen note, email and SMS actions
+- `/cakes` cake catalog and `/cakes/[slug]` cake details
+- `/bread-pastries` bread and pastries catalog and `/bread-pastries/[slug]` product details
 - `/about` bakery story marked as sample
 - `/order` explains email and SMS ordering and repeats the placeholder contacts
 
-Sample catalog in `src/content/site.ts`: Ultimate Ube, Yema Cake, Pistachio Sansrival, Mocha Cake, Red Velvet Cake, Creme Brulee Cake, Chocolate Bavarian, Mango Torte, Triple Chocolate Mousse, and Chocolate Tub Cake. Prices are display-only amounts. Contact placeholders: `orders@jonahsbakes.example` and a fictional SMS number, both called out in the banner and content file.
+Sample catalog in `src/content/site.ts`: ten cakes plus Pandesal, Spanish Bread, Cheese Buns, Oreo Buns, Sylvannas, and Puto. Prices are display-only amounts. Contact placeholders: `orders@jonahsbakes.example` and a fictional SMS number, both called out in the banner and content file.
 
-Each order button builds a prefilled message with the cake, size, and requested date:
+Each order button builds a prefilled message with the product, pack or size, and requested date:
 
 - `mailto:orders@jonahsbakes.example?subject=...&body=...`
 - `sms:` link with the same body

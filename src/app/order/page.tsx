@@ -19,7 +19,7 @@ export default function OrderPage() {
       </h1>
       <p className="mt-6 text-lg text-[var(--muted)]">
         This preview does not take payments or store orders. When you are ready,
-        send a message with the cake name, 8-inch size, and requested date. We
+        send a message with the product name, pack or size, and requested date. We
         will confirm availability and pickup details by reply.
       </p>
 
@@ -52,16 +52,16 @@ export default function OrderPage() {
       </div>
 
       <ol className="mt-10 list-decimal space-y-3 pl-5 text-[var(--muted)]">
-        <li>Pick a cake from the menu.</li>
-        <li>Review the 8-inch size and choose a requested date on the cake page.</li>
+        <li>Pick a product from Cakes or Bread &amp; Pastries.</li>
+        <li>Review the pack or size and choose a requested date on the product page.</li>
         <li>Open Email this order or Text this order — your message app opens with the details filled in.</li>
       </ol>
 
       <Link
-        href="/menu"
-        className="mt-10 inline-flex rounded-sm bg-[var(--butter)] px-5 py-3 text-sm font-semibold text-[var(--butter-ink)] transition-colors hover:bg-[#c49214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
+        href="/cakes"
+        className="mt-10 inline-flex rounded-sm bg-[var(--coral)] px-5 py-3 text-sm font-semibold text-[var(--coral-ink)] transition-colors hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
       >
-        Choose a cake
+        Browse cakes
       </Link>
     </div>
   );

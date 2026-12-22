@@ -4,40 +4,49 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OrderActions } from "@/components/OrderActions";
-import { cakes, formatPrice, getCake } from "@/content/site";
+import { formatPrice, type Product } from "@/content/site";
 
-type CakePageProps = PageProps<"/menu/[slug]">;
+type ProductParams = Promise<{ slug: string }>;
 
-export function generateStaticParams() {
-  return cakes.map((cake) => ({ slug: cake.slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: CakePageProps): Promise<Metadata> {
+export async function generateProductMetadata(
+  params: ProductParams,
+  products: Product[],
+): Promise<Metadata> {
   const { slug } = await params;
-  const cake = getCake(slug);
-  if (!cake) {
-    return { title: "Cake not found" };
+  const product = products.find((item) => item.slug === slug);
+  if (!product) {
+    return { title: "Product not found" };
   }
   return {
-    title: cake.name,
-    description: cake.shortDescription,
+    title: product.name,
+    description: product.shortDescription,
   };
 }
 
-export default function CakePage({ params }: CakePageProps) {
+type ProductDetailsPageProps = {
+  params: ProductParams;
+  products: Product[];
+  listingHref: string;
+  listingLabel: string;
+};
+
+export function ProductDetailsPage(props: ProductDetailsPageProps) {
   return (
-    <Suspense fallback={<CakeDetailsFallback />}>
-      <CakeDetails params={params} />
+    <Suspense fallback={<ProductDetailsFallback />}>
+      <ProductDetails {...props} />
     </Suspense>
   );
 }
 
-async function CakeDetails({ params }: Pick<CakePageProps, "params">) {
+async function ProductDetails({
+  params,
+  products,
+  listingHref,
+  listingLabel,
+}: ProductDetailsPageProps) {
   const { slug } = await params;
-  const cake = getCake(slug);
-  if (!cake) {
+  const product = products.find((item) => item.slug === slug);
+  if (!product) {
     notFound();
   }
 
@@ -45,19 +54,18 @@ async function CakeDetails({ params }: Pick<CakePageProps, "params">) {
     <article className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
       <p className="text-sm text-[var(--muted)]">
         <Link
-          href="/menu"
+          href={listingHref}
           className="underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
         >
-          Menu
-        </Link>{" "}
-        / {cake.name}
+          {listingLabel}
+        </Link>{" "}/ {product.name}
       </p>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:items-start">
         <div className="relative aspect-[4/5] overflow-hidden bg-[var(--soft)]">
           <Image
-            src={cake.image}
-            alt={cake.imageAlt}
+            src={product.image}
+            alt={product.imageAlt}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -68,41 +76,41 @@ async function CakeDetails({ params }: Pick<CakePageProps, "params">) {
         <div className="space-y-8">
           <div>
             <h1 className="font-[family-name:var(--font-display)] text-4xl text-[var(--cocoa)] md:text-5xl">
-              {cake.name}
+              {product.name}
             </h1>
-            <p className="mt-3 text-lg text-[var(--muted)]">{cake.description}</p>
+            <p className="mt-3 text-lg text-[var(--muted)]">{product.description}</p>
             <p className="mt-4 text-base font-semibold text-[var(--cocoa)]">
-              {formatPrice(cake.fromPrice)}
+              {formatPrice(product.fromPrice)}{product.priceUnit ? ` / ${product.priceUnit}` : ""}
             </p>
           </div>
 
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--cocoa)]">
-              {cake.sizes.length === 1 ? "Size" : "Sizes"}
+              {product.options.length === 1 ? product.optionLabel : `${product.optionLabel}s`}
             </h2>
             <ul className="mt-3 space-y-2">
-              {cake.sizes.map((size) => (
+              {product.options.map((option) => (
                 <li
-                  key={size.id}
+                  key={option.id}
                   className="flex justify-between gap-4 border-b border-[var(--line)] py-2 text-[var(--muted)]"
                 >
-                  <span className="text-[var(--cocoa)]">{size.label}</span>
-                  <span>{size.serves}</span>
+                  <span className="text-[var(--cocoa)]">{option.label}</span>
+                  <span>{option.details}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <p className="text-sm text-[var(--muted)]">{cake.allergenNote}</p>
+          <p className="text-sm text-[var(--muted)]">{product.allergenNote}</p>
 
-          <OrderActions cake={cake} />
+          <OrderActions product={product} />
         </div>
       </div>
     </article>
   );
 }
 
-function CakeDetailsFallback() {
+function ProductDetailsFallback() {
   return (
     <article
       className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16"
@@ -114,7 +122,7 @@ function CakeDetailsFallback() {
           <div className="h-12 w-3/4 bg-[var(--soft)]" aria-hidden="true" />
           <div className="h-24 bg-[var(--soft)]" aria-hidden="true" />
           <div className="h-40 bg-[var(--soft)]" aria-hidden="true" />
-          <p className="sr-only">Loading cake details</p>
+          <p className="sr-only">Loading product details</p>
         </div>
       </div>
     </article>

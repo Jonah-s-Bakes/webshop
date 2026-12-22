@@ -14,8 +14,8 @@ test.describe("Jonah's Bakes brochure site", () => {
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Mocha Cake" })).toBeVisible();
 
-    await page.goto("/menu");
-    await expect(page.getByRole("heading", { name: "Sample menu" })).toBeVisible();
+    await page.goto("/cakes");
+    await expect(page.getByRole("heading", { name: "Cakes" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Red Velvet Cake" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Creme Brulee Cake" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Chocolate Bavarian" })).toBeVisible();
@@ -26,12 +26,13 @@ test.describe("Jonah's Bakes brochure site", () => {
     await expect(page.getByRole("heading", { name: "Pistachio Sansrival" })).toBeVisible();
     await expect(page.getByText(/1\s*000\s*kr/)).toBeVisible();
     await expect(page.getByText("830 kr")).toBeVisible();
+
   });
 
   test("Pistachio Sansrival detail page shows its product information", async ({
     page,
   }) => {
-    await page.goto("/menu/pistachio-sansrival");
+    await page.goto("/cakes/pistachio-sansrival");
 
     await expect(
       page.getByRole("heading", { level: 1, name: "Pistachio Sansrival" }),
@@ -56,7 +57,7 @@ test.describe("Jonah's Bakes brochure site", () => {
   });
 
   test("cake page builds email and SMS links from the order details", async ({ page }) => {
-    await page.goto("/menu/mocha-cake");
+    await page.goto("/cakes/mocha-cake");
     await expect(
       page.getByRole("heading", { level: 1, name: "Mocha Cake" }),
     ).toBeVisible();
@@ -87,7 +88,7 @@ test.describe("Jonah's Bakes brochure site", () => {
     expect(mailtoParams.get("body")).toContain('Size: 8" round');
     expect(mailtoParams.get("body")).toContain("Requested date: 2027-06-12");
     expect(smsHref).toContain("sms:+15555550100");
-    expect(decodeURIComponent(smsHref ?? "")).toContain("Cake: Mocha Cake");
+    expect(decodeURIComponent(smsHref ?? "")).toContain("Product: Mocha Cake");
     expect(decodeURIComponent(smsHref ?? "")).toContain("Requested date: 2027-06-12");
   });
 

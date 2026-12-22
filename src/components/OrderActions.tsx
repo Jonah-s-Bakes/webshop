@@ -1,25 +1,25 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Cake } from "@/content/site";
+import type { Product } from "@/content/site";
 import { createOrderLinks } from "@/lib/order";
 
 type OrderActionsProps = {
-  cake: Cake;
+  product: Product;
 };
 
-export function OrderActions({ cake }: OrderActionsProps) {
-  const [sizeId, setSizeId] = useState(cake.sizes[0]?.id ?? "");
+export function OrderActions({ product }: OrderActionsProps) {
+  const [optionId, setOptionId] = useState(product.options[0]?.id ?? "");
   const [requestedDate, setRequestedDate] = useState("");
 
   const links = useMemo(
     () =>
       createOrderLinks({
-        cake,
-        sizeId,
+        product,
+        optionId,
         requestedDate,
       }),
-    [cake, sizeId, requestedDate],
+    [product, optionId, requestedDate],
   );
 
   return (
@@ -29,23 +29,23 @@ export function OrderActions({ cake }: OrderActionsProps) {
           Order by email or SMS
         </h2>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Choose a size and date, then open your email or messages app. Nothing is
+          Choose an option and date, then open your email or messages app. Nothing is
           sent from this website.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm text-[var(--cocoa)]">
-          <span className="mb-1.5 block font-medium">Size</span>
+          <span className="mb-1.5 block font-medium">{product.optionLabel}</span>
           <select
-            value={sizeId}
-            onChange={(event) => setSizeId(event.target.value)}
-            disabled={cake.sizes.length <= 1}
+            value={optionId}
+            onChange={(event) => setOptionId(event.target.value)}
+            disabled={product.options.length <= 1}
             className="w-full rounded-sm border border-[var(--line)] bg-[var(--ground)] px-3 py-2.5 text-[var(--cocoa)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
           >
-            {cake.sizes.map((size) => (
-              <option key={size.id} value={size.id}>
-                {size.label} · {size.serves}
+            {product.options.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label} · {option.details}
               </option>
             ))}
           </select>
@@ -66,7 +66,7 @@ export function OrderActions({ cake }: OrderActionsProps) {
         <a
           href={links.mailtoHref}
           data-testid="order-email"
-          className="inline-flex items-center justify-center rounded-sm bg-[var(--butter)] px-5 py-3 text-center text-sm font-semibold text-[var(--butter-ink)] transition-colors hover:bg-[#c49214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
+          className="inline-flex items-center justify-center rounded-sm bg-[var(--coral)] px-5 py-3 text-center text-sm font-semibold text-[var(--coral-ink)] transition-colors hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
         >
           Email this order
         </a>

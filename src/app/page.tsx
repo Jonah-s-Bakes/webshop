@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CakeCard } from "@/components/CakeCard";
+import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
 import { cakes, site } from "@/content/site";
 
@@ -12,7 +12,7 @@ export default function HomePage() {
       <section className="relative isolate min-h-[78vh] overflow-hidden bg-[var(--cocoa)] text-[var(--ground)]">
         <div className="absolute inset-0">
           <Image
-            src="/images/hero.svg"
+            src="/images/hero.svg?v=20261222"
             alt="Celebration cake on a wooden table in soft bakery light"
             fill
             priority
@@ -31,14 +31,14 @@ export default function HomePage() {
           </h1>
           <p className="fade-up fade-up-delay-2 mt-4 max-w-lg text-base text-[color-mix(in_srgb,var(--ground)_88%,transparent)] md:text-lg">
             Browse the sample menu, then place your order by email or SMS. No cart —
-            just a message with the cake you want.
+            just a message with the product you want.
           </p>
           <div className="fade-up fade-up-delay-3 mt-8 flex flex-wrap gap-3">
             <Link
-              href="/menu"
-              className="rounded-sm bg-[var(--butter)] px-5 py-3 text-sm font-semibold text-[var(--butter-ink)] transition-colors hover:bg-[#c49214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ground)]"
+              href="/cakes"
+              className="rounded-sm bg-[var(--coral)] px-5 py-3 text-sm font-semibold text-[var(--coral-ink)] transition-colors hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ground)]"
             >
-              View menu
+              View cakes
             </Link>
             <Link
               href="/order"
@@ -60,7 +60,7 @@ export default function HomePage() {
               key={cake.slug}
               className={`fade-up fade-up-delay-${Math.min(index, 3)}`}
             >
-              <CakeCard cake={cake} />
+              <ProductCard product={cake} hrefPrefix="/cakes" />
             </div>
           ))}
         </div>
@@ -78,7 +78,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/order"
-              className="mt-6 inline-flex rounded-sm bg-[var(--butter)] px-5 py-3 text-sm font-semibold text-[var(--butter-ink)] transition-colors hover:bg-[#c49214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
+              className="mt-6 inline-flex rounded-sm bg-[var(--coral)] px-5 py-3 text-sm font-semibold text-[var(--coral-ink)] transition-colors hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cocoa)]"
             >
               Start an order
             </Link>
