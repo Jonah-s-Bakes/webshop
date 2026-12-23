@@ -8,6 +8,7 @@ Last updated: 2026-12-23
 - The GitHub repository is connected to the Vercel project `webshop` in the `bryan-villafuertes-projects` scope.
 - The production branch is `main`. A push to `main` triggered a production deployment successfully.
 - `vercel.json` sets the framework to `nextjs`. The first production deployment from this setup completed with status **Ready**.
+- The homepage is currently a temporary coming-soon landing page with the hero video and poster as its background. Product and story routes remain available from the shared navigation.
 - Production URL: <https://webshop-bryan-villafuertes-projects.vercel.app>
 - Vercel project ID: `prj_Vs4lg2T6rXZY2AN91a07I9PNJxWL`
 
