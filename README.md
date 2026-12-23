@@ -2,6 +2,8 @@
 
 A small bakery website for Jonah’s home-baked cakes, breads, pastries, and Filipino favourites. The site includes product catalogues, Jonah’s story, and email/SMS enquiry links.
 
+For current implementation status and agent handoff context, see [`docs/progress.md`](docs/progress.md). The product and launch checklist is in [`docs/plan.md`](docs/plan.md).
+
 ## Run locally
 
 ```bash
